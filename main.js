@@ -171,7 +171,7 @@ const testimonials = {
 };
 
 /* ════ STATE ════ */
-let lang = 'en';
+let lang = 'ar';
 let tqIdx = 0;
 let tqTimer = null;
 let dark = false;
@@ -191,6 +191,7 @@ function applyLang(l) {
 
 function setLang(l) {
   lang = l;
+  try { localStorage.setItem('lang', l); } catch (e) {}
   const html = document.documentElement;
   html.setAttribute('lang', l);
   html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
@@ -487,5 +488,8 @@ const revealObs = new IntersectionObserver(entries => {
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
 /* ════ INIT ════ */
-buildTestimonials('en');
-startTqAuto();
+/* Arabic is the default language; remembers a visitor's later choice */
+let startLang = 'ar';
+try { if (localStorage.getItem('lang') === 'en') startLang = 'en'; } catch (e) {}
+setLang(startLang);
+document.documentElement.classList.remove('i18n-pending');
