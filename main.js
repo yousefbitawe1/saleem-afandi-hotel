@@ -272,8 +272,9 @@ function buildGallery(name) {
 
   imgs.forEach((src, i) => {
     const img = document.createElement('img');
-    img.src = src; img.alt = ''; img.loading = 'lazy';
-    if (i === 0) img.className = 'active';
+    img.alt = ''; img.decoding = 'async';
+    img.dataset.src = src;
+    if (i === 0) { img.src = src; img.className = 'active'; }
     stage.appendChild(img);
   });
 
@@ -282,7 +283,8 @@ function buildGallery(name) {
     th.className = 'rgal-thumb' + (i === 0 ? ' active' : '');
     th.addEventListener('click', () => rmGo(name, i));
     const img = document.createElement('img');
-    img.src = src; img.loading = 'lazy';
+    img.decoding = 'async';
+    img.dataset.src = src;
     th.appendChild(img);
     strip.appendChild(th);
   });
@@ -304,11 +306,26 @@ function buildGallery(name) {
 }
 
 ['double', 'suite', 'deluxe', 'triple', 'vip'].forEach(n => buildGallery(n));
+window.addEventListener('load', () => setTimeout(() => loadThumbs('double'), 400));
+
+function loadStageImg(stage, i) {
+  const im = stage.querySelectorAll('img')[i];
+  if (im && !im.src && im.dataset.src) im.src = im.dataset.src;
+}
+function loadThumbs(name) {
+  const strip = document.getElementById('strip-' + name);
+  if (!strip) return;
+  strip.querySelectorAll('img').forEach(im => {
+    if (!im.src && im.dataset.src) im.src = im.dataset.src;
+  });
+}
 
 function rmGo(name, idx) {
   rIdx[name] = idx;
   const stage = document.getElementById('stage-' + name);
   if (!stage) return;
+  loadStageImg(stage, idx);
+  loadStageImg(stage, (idx + 1) % rmImgs[name].length);
   stage.querySelectorAll('img').forEach((im, i) => im.classList.toggle('active', i === idx));
   const cnt = document.getElementById('cnt-' + name);
   if (cnt) cnt.textContent = idx + 1;
@@ -333,6 +350,10 @@ function switchRoom(id, btn) {
   document.querySelectorAll('.rtab').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
+  const name = id.replace('r-', '');
+  const st = document.getElementById('stage-' + name);
+  if (st) { loadStageImg(st, rIdx[name] || 0); loadStageImg(st, ((rIdx[name] || 0) + 1) % rmImgs[name].length); }
+  loadThumbs(name);
 }
 
 /* ════ GALLERY TABS ════ */
