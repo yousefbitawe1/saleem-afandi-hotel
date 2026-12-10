@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" class="i18n-pending">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Saleem Afandi Hotel</title>
+  <meta name="description" content="فندق سليم أفندي في نابلس، فلسطين — غرف وأجنحة فاخرة، مقهى، واي فاي مجاني واستقبال على مدار الساعة."/>
+  <meta name="theme-color" content="#080705"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="فندق سليم أفندي | Saleem Afandi Hotel"/>
+  <meta property="og:description" content="راحة وأناقة وإقامة مثالية في قلب نابلس — Comfort, elegance, and a perfect stay."/>
+  <meta property="og:image" content="https://i.ibb.co/1tLz7G3K/w1.png"/>
+  <meta property="og:url" content="https://yousefbitawe1.github.io/saleem-afandi-hotel/"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏨%3C/text%3E%3C/svg%3E"/>
+  
+  <title>فندق سليم أفندي</title>
+  <style>html.i18n-pending body{visibility:hidden}</style>
+  <script>setTimeout(function(){document.documentElement.classList.remove("i18n-pending")},2500);</script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
   <link rel="preconnect" href="https://i.ibb.co" crossorigin/>
   <link rel="preload" as="image" href="https://i.ibb.co/1tLz7G3K/w1.png"/>
@@ -23,8 +34,8 @@
   <a class="mob-link" href="#gallery"  onclick="closeMob()" data-i18n="nav.gallery">Gallery</a>
   <a class="mob-link" href="#contact"  onclick="closeMob()" data-i18n="nav.contact">Contact</a>
   <div class="mob-lang">
-    <div class="mob-lang-opt active" id="mlEn" onclick="setLang('en')">English</div>
-    <div class="mob-lang-opt"        id="mlAr" onclick="setLang('ar')">العربية</div>
+    <div class="mob-lang-opt" id="mlEn" onclick="setLang('en')">English</div>
+    <div class="mob-lang-opt active" id="mlAr" onclick="setLang('ar')">العربية</div>
   </div>
 </div>
 
@@ -45,12 +56,12 @@
   <div class="nav-right">
     <div class="lang-wrap" id="langWrap">
       <button class="lang-btn" id="langBtn" onclick="toggleLang()">
-        🌐 <span id="langBtnTxt">Language</span>
+        🌐 <span id="langBtnTxt">اللغة</span>
         <span class="lang-arrow" id="langArrow">▾</span>
       </button>
       <div class="lang-drop" id="langDrop">
-        <div class="lang-opt active" id="optEn" onclick="setLang('en')"><span>🇺🇸</span><span class="lname">English</span></div>
-        <div class="lang-opt"        id="optAr" onclick="setLang('ar')"><span>🇵🇸</span><span class="lname-ar">العربية</span></div>
+        <div class="lang-opt" id="optEn" onclick="setLang('en')"><span>🇺🇸</span><span class="lname">English</span></div>
+        <div class="lang-opt active" id="optAr" onclick="setLang('ar')"><span>🇵🇸</span><span class="lname-ar">العربية</span></div>
       </div>
     </div>
     <button id="darkBtn" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
